@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Gift Builder 360 - La Histórica</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #fafafa; padding: 20px; }
+    h1 { color: #6a1b1a; }
+    .step { margin-bottom: 20px; padding: 15px; border: 1px solid #ccc; border-radius: 10px; background: #fff; }
+    .preview { border: 2px solid #6a1b1a; padding: 20px; text-align: center; border-radius: 10px; }
+    button { background: #6a1b1a; color: white; border: none; padding: 10px 15px; border-radius: 5px; cursor: pointer; }
+    button:hover { background: #8e2c2b; }
+  </style>
+</head>
+<body>
+
+  <h1>Gift Builder 360 – La Histórica</h1>
+
+  <div class="step">
+    <h3>1. Selecciona el tamaño de caja</h3>
+    <select id="boxSize">
+      <option value="Pequeña">Pequeña (6 unidades)</option>
+      <option value="Mediana">Mediana (12 unidades)</option>
+      <option value="Grande">Grande (24 unidades)</option>
+    </select>
+  </div>
+
+  <div class="step">
+    <h3>2. Elige tus chocolates</h3>
+    <label><input type="checkbox" value="Trufa"> Trufa (S/ 3.75)</label><br>
+    <label><input type="checkbox" value="Chocoteja"> Chocoteja (S/ 4.00)</label><br>
+    <label><input type="checkbox" value="Bombón"> Bombón (S/ 3.50)</label><br>
+  </div>
+
+  <div class="step">
+    <h3>3. Personaliza tu caja</h3>
+    <input type="text" id="customText" placeholder="Escribe tu dedicatoria aquí">
+  </div>
+
+  <div class="step">
+    <h3>4. Extras</h3>
+    <label><input type="checkbox" value="Tarjeta"> Tarjeta personalizada (+S/ 5)</label><br>
+    <label><input type="checkbox" value="Maridaje"> Mini botella de vino (+S/ 20)</label>
+  </div>
+
+  <div class="step preview">
+    <h3>Vista previa de tu regalo</h3>
+    <p id="previewBox">Caja: [Selecciona opciones]</p>
+    <p id="previewChocolates"></p>
+    <p id="previewText"></p>
+    <p id="previewExtras"></p>
+    <h2>Total: S/ <span id="total">0.00</span></h2>
+  </div>
+
+  <button onclick="generatePreview()">Ver Vista Previa</button>
+
+  <script>
+    function generatePreview() {
+      let box = document.getElementById("boxSize").value;
+      let chocolates = [];
+      let checkboxes = document.querySelectorAll('input[type=checkbox]:checked');
+      let total = 0;
+
+      checkboxes.forEach(c => {
+        chocolates.push(c.value);
+        if(c.value === "Trufa") total += 3.75;
+        if(c.value === "Chocoteja") total += 4.00;
+        if(c.value === "Bombón") total += 3.50;
+        if(c.value === "Tarjeta") total += 5;
+        if(c.value === "Maridaje") total += 20;
+      });
+
+      let text = document.getElementById("customText").value;
+
+      document.getElementById("previewBox").innerText = "Caja: " + box;
+      document.getElementById("previewChocolates").innerText = "Chocolates: " + chocolates.join(", ");
+      document.getElementById("previewText").innerText = "Dedicatoria: " + text;
+      document.getElementById("previewExtras").innerText = "Extras: " + (chocolates.includes("Tarjeta") || chocolates.includes("Maridaje") ? chocolates.slice(-2).join(", ") : "Ninguno");
+      document.getElementById("total").innerText = total.toFixed(2);
+    }
+  </script>
+</body>
+</html>
